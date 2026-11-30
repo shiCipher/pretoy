@@ -79,17 +79,16 @@
   /* ---------------- HOME ---------------- */
   App.views.home = () => {
     const p = live(); const certified = p.filter(x => x.source === 'certified');
-    const sold = S.db.orders.reduce((a, o) => a + o.items.length, 0) + 1240;
     App.title = 'Certified pre-loved toys';
     return `<section class="hero"><div class="wrap hero-grid"><div>
       <p class="eyebrow">Premium toys, second childhood</p><h1>Good toys deserve <em>more play.</em></h1>
       <p class="lead">Premium pre-loved toys, inspected on 5 points, deep-cleaned and certified with the Pretoy Quality Seal. Up to 70% below MRP, with 15-day easy returns.</p>
       <div class="row gap wrapit"><a class="btn dark lg" href="#/shop">Shop certified toys</a><a class="btn light lg" href="#/sell">Get an instant valuation</a></div>
       <div class="trust"><span>🛡️ 5-point Quality Seal</span><span>↩︎ 15-day returns</span><span>🚚 Free home pickup</span><span>🎁 Gift-ready boxes</span></div></div>
-      <div class="hero-art"><div class="sun"></div><div class="hero-card"><img src="img/pretoy-mark.png" alt="" class="heromark"><b>LOVED BEFORE.<br>READY AGAIN.</b><small class="sealchip">✓ PTY QUALITY SEAL</small></div><div class="float f1">♻</div><div class="float f2">✳</div><div class="float f3">🪀</div></div></div></section>
+      <div class="hero-art"><div class="sun"></div><div class="hero-card"><img src="img/pretoy-mark.png" alt="" class="heromark"><b>LOVED BEFORE.<br>READY AGAIN.</b><small class="sealchip">✓ Pretoy Quality Seal</small></div><div class="float f1">♻</div><div class="float f2">✳</div><div class="float f3">🪀</div></div></div></section>
     <section class="wrap pad"><div class="impact">
-      <div><b>${sold.toLocaleString('en-IN')}+</b><span>toys rehomed</span></div><div><b>${(sold * 0.42).toFixed(0)} kg</b><span>plastic kept from landfill</span></div>
-      <div><b>${inr(sold * 1150)}</b><span>saved by parents</span></div><div><b>4.8 ★</b><span>average rating</span></div></div></section>
+      <div><b>Up to 70%</b><span>below MRP</span></div><div><b>5-point</b><span>Quality Seal inspection</span></div>
+      <div><b>15 days</b><span>easy, free returns</span></div><div><b>20–35%</b><span>of MRP paid to sellers</span></div></div></section>
     <section class="wrap pad"><div class="sec-head"><div><p class="eyebrow">Shop by category</p><h2>Find their next favourite</h2></div><a href="#/shop" class="link">See all toys →</a></div>
       <div class="cats">${R.categories.map(c => { const n = p.filter(x => x.category === c).length; const e = { Building: '🧱', Vehicles: '🚗', Learning: '🔤', Puzzles: '🧩', 'Soft Toys': '🧸', 'Pretend Play': '🍳', Figures: '🦖', Musical: '🎵', Books: '📚', Outdoor: '⚽', Creative: '🎨', 'Baby & Toddler': '🍼' }[c];
         return `<a class="cat" href="#/shop?cat=${encodeURIComponent(c)}"><span>${e}</span><b>${c}</b><small>${n} toys</small></a>`; }).join('')}</div></section>
